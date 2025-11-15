@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!-- saved from url=(0041)http://127.0.0.1:5500/frontend/index.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangkok &amp; Cerita - Restaurant</title>
+    <link rel="stylesheet" href="./Mangkok &amp; Cerita - Restaurant_files/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>Mangkok &amp; Cerita</h1>
+                <p>Ceritakan kelezatan dalam setiap mangkok</p>
+            </div>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒
+                <span class="cart-badge" id="cartBadge" style="display: flex;">1</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Search & Filter -->
+        <div class="search-filter">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="🔍 Cari menu..." id="searchInput" onkeyup="filterProducts()">
+            </div>
+            <div class="categories" id="categories">
+        <button class="category-btn active" onclick="selectCategory(&#39;Semua&#39;)">
+            Semua
+        </button>
+    
+        <button class="category-btn " onclick="selectCategory(&#39;Rice Bowl&#39;)">
+            Rice Bowl
+        </button>
+    
+        <button class="category-btn " onclick="selectCategory(&#39;Minuman&#39;)">
+            Minuman
+        </button>
+    
+        <button class="category-btn " onclick="selectCategory(&#39;Snack&#39;)">
+            Snack
+        </button>
+    
+        <button class="category-btn " onclick="selectCategory(&#39;Bundle&#39;)">
+            Bundle
+        </button>
+    </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/a383b21f877213b403e307ff5ac3d102.jpg" alt="RiceBowl Cumi" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 16.000</div>
+                <div class="product-name">RiceBowl Cumi</div>
+                <div class="product-desc">Nasi dengan cumi goreng tepung crispy</div>
+                <button class="add-to-cart-btn" onclick="addToCart(1)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/1a2defa61f585b67b97a902a42e4e3c0.jpg" alt="RiceBowl Chicken" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 16.000</div>
+                <div class="product-name">RiceBowl Chicken</div>
+                <div class="product-desc">Nasi dengan ayam goreng crispy</div>
+                <button class="add-to-cart-btn" onclick="addToCart(2)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/9a17be400d3c37118f73c71ea4b8e42b.jpg" alt="RiceBowl Daging" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 16.000</div>
+                <div class="product-name">RiceBowl Daging</div>
+                <div class="product-desc">Nasi dengan daging sapi teriyaki</div>
+                <button class="add-to-cart-btn" onclick="addToCart(3)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/1a2defa61f585b67b97a902a42e4e3c0.jpg" alt="RiceBowl Udang" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 16.000</div>
+                <div class="product-name">RiceBowl Udang</div>
+                <div class="product-desc">Nasi dengan udang goreng tepung</div>
+                <button class="add-to-cart-btn" onclick="addToCart(4)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/0fde75dcdcf92050ebca1f896db5db1f.jpg" alt="Milo" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 8.000</div>
+                <div class="product-name">Milo</div>
+                <div class="product-desc">Milo dingin segar</div>
+                <button class="add-to-cart-btn" onclick="addToCart(5)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/85caa796e00f8eccc334c6cdd835e578.jpg" alt="Teh Tarik" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 7.000</div>
+                <div class="product-name">Teh Tarik</div>
+                <div class="product-desc">Teh tarik manis hangat</div>
+                <button class="add-to-cart-btn" onclick="addToCart(6)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/gambar cookies.jpg" alt="Cookies" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 5.000</div>
+                <div class="product-name">Cookies</div>
+                <div class="product-desc">Cookies homemade renyah</div>
+                <button class="add-to-cart-btn" onclick="addToCart(7)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/iced-coffee-cup_144627-32955.jpg" alt="Bundle RiceBowl + Milo" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 20.000</div>
+                <div class="product-name">Bundle RiceBowl + Milo</div>
+                <div class="product-desc">Paket hemat rice bowl + milo</div>
+                <button class="add-to-cart-btn" onclick="addToCart(8)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/iced-coffee-cup_144627-32955.jpg" alt="Bundle Cookies + Milo" class="product-image">
+            <div class="product-info">
+                <div class="product-price">Rp 10.000</div>
+                <div class="product-name">Bundle Cookies + Milo</div>
+                <div class="product-desc">Paket hemat cookies + milo</div>
+                <button class="add-to-cart-btn" onclick="addToCart(9)">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+        <div class="cart-item">
+            <img src="./Mangkok &amp; Cerita - Restaurant_files/1a2defa61f585b67b97a902a42e4e3c0.jpg" class="cart-item-image">
+            <div class="cart-item-info">
+                <div class="cart-item-name">RiceBowl Chicken</div>
+                <div class="cart-item-price">Rp 16.000</div>
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="updateQuantity(2, -1)">-</button>
+                    <span style="font-weight: bold;">1</span>
+                    <button class="qty-btn" onclick="updateQuantity(2, 1)">+</button>
+                    <button class="remove-btn" onclick="removeFromCart(2)">🗑️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="cart-total" id="cartTotal" style="display: block;">
+            <div class="total-row">
+                <span>Total:</span>
+                <span class="total-price" id="totalPrice">Rp 16.000</span>
+            </div>
+            <button class="checkout-btn" onclick="showCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-btn" onclick="closeCheckout()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody"><div class="loading">...</div></div>
+        </div>
+    </div>
+
+    <script src="./Mangkok &amp; Cerita - Restaurant_files/script.js.unduhan"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
